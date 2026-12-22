@@ -5,9 +5,9 @@ import send_max_mess
 from datetime import date
 import time
 from config import format_date, mail_name, mail_pass, params, no_class
-from config import group_1, group_2, group_3, group_4, group_5, group_6
-from config import group_7, group_8, group_9, group_10, group_11, group_12
-from config import group_13, group_14
+from config import buldakov, zavyalov, yudanov, kudravcev, malekin, fedyunov
+from config import vakhrushev, yashin, alexsander, сhirkov, vicin, budget, zav_bod
+
 
 def mail():
 
@@ -71,19 +71,19 @@ def mail():
                         if sort_direct.sort(task_inc, 'kto'):
 
                             # Фильтрует задачу по технику КТО
-                            sort_tech.tech(task, numb_shop, 6, 'kto', group_1, group_4, group_6, group_7, group_8, group_12, 0, 0, 0, 0)
+                            sort_tech.tech(task, numb_shop, 6, 'kto', buldakov, kudravcev, fedyunov, vakhrushev, yashin, vicin, 0, 0, 0, 0)
 
                         # Фильтрует задачу по классу инцидента ФУЛЛ
                         elif sort_direct.sort(task_inc, 'full'):
 
                             # Фильтрует задачу по технику ФУЛЛ
-                            sort_tech.tech(task, numb_shop, 6, 'full', group_2, group_4, group_5, group_9, group_11, group_14, 0, 0, 0, 0)
+                            sort_tech.tech(task, numb_shop, 6, 'full', zavyalov, kudravcev, malekin, alexsander, zav_bod, 0, 0, 0, 0, 0)
 
                         # Фильтрует задачу по классу инцидента New_conc
                         elif sort_direct.sort(task_inc, 'new'):
 
                             # Фильтрует задачу по технику
-                            sort_tech.tech(task, numb_shop, 3, 'new', group_3, group_4, group_10, group_11, 0, 0, 0, 0, 0, 0)
+                            sort_tech.tech(task, numb_shop, 3, 'new', yudanov, kudravcev, сhirkov, zav_bod, 0, 0, 0, 0, 0, 0)
 
                         else:
                             send_max_mess.send_mess(task, no_class)
@@ -105,7 +105,7 @@ def mail():
                             inced = [line[0], line[1], line[2], line[4], line[5], line[6], line[7], line[8], line[9], line[10]]
 
                             # Фильтрует задачу по технику ФУЛЛ
-                            sort_tech.tech(inced, numb_shop, 4, 'full', group_2, group_4, group_5, group_9, 0, 0, 0, 0, 0, 0)
+                            sort_tech.tech(inced, numb_shop, 4, 'full', zavyalov, kudravcev, malekin, alexsander, zav_bod, 0, 0, 0, 0, 0)
 
                         elif parameters == 'Обязательный параметр':
                             # Создает формат сообщения инцидента
@@ -146,7 +146,7 @@ def mail():
                         task = title
                         inc_tasks = title[3]
                         print('Смета на задачу: ' + inc_tasks[:8] + ' отменена')
-                        send_max_mess.send_mess(task,group_13)
+                        send_max_mess.send_mess(task, budget)
                         print('\n')
 
                     #Смета возвращена на доработку
@@ -154,7 +154,7 @@ def mail():
                         task = title
                         inc_res = title[5]
                         print('Смета на задачу: ' + inc_res[:8] + ' возвращена на доработку')
-                        send_max_mess.send_mess(task, group_13)
+                        send_max_mess.send_mess(task, budget)
                         print('\n')
 
                     #По смете создан резерв
@@ -163,7 +163,7 @@ def mail():
                         inc_res = title[2]
                         reserv = title[9]
                         print('Для выполненной задачи: ' + inc_res[:8] + ' присвоен резерв: ' + reserv[:10])
-                        send_max_mess.send_mess(task, group_13)
+                        send_max_mess.send_mess(task, budget)
                         print('\n')
 
                     else:
